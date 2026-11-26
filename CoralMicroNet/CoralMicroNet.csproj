@@ -5,4 +5,9 @@
     <PlatformTarget>x64</PlatformTarget>
   </PropertyGroup>
 
+  <ItemGroup>
+    <!-- Coral USB Accelerator firmware, from google-coral/libedgetpu (Apache 2.0), driver/usb/. -->
+    <EmbeddedResource Include="Firmware\apex_latest_single_ep.bin" LogicalName="CoralMicroNet.Firmware.apex_latest_single_ep.bin" />
+  </ItemGroup>
+
 </Project>

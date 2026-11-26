@@ -5,7 +5,7 @@ Drive a **Google Coral USB Accelerator** (Edge TPU) from pure C#: no `edgetpu.dl
 dongle's firmware, talks to the chip over USB, and runs the few CPU-side ops around the TPU graph.
 
 ```
-accelerator ready in 1713 ms        <- cold dongle: firmware upload, reset, chip init (no admin)
+accelerator ready in 870 ms         <- cold dongle: firmware upload, reset, chip init (no admin)
 person.bmp: detect 12 ms            <- SSD MobileNet v2, steady state
   person             76%
 ```
@@ -42,9 +42,11 @@ dotnet run --project CoralDetect -- model_edgetpu.tflite photo.jpg --min 0.4
   - WinUSB bindings for the dongle in both modes (`1a6e:089a` bootloader, `18d1:9302` running).
   - UsbDk, used to reset the device without administrator rights. Without UsbDk, bring-up falls back
     to a hub port cycle, which needs admin.
-- Firmware: pass `apex_latest_single_ep.bin` to `CoralUsbAccelerator.Open(path)`, or let it extract
-  the image from an installed `edgetpu.dll`. The extracted image is verified against the git hash of
-  the file published in [libedgetpu](https://github.com/google-coral/libedgetpu).
+- Firmware: nothing to do. The dongle's firmware (`apex_latest_single_ep.bin` from
+  [libedgetpu](https://github.com/google-coral/libedgetpu)) is embedded in the library and checked
+  against the git hash of the published file. To use a different image, pass its path to
+  `CoralUsbAccelerator.Open(path)`. `edgetpu.dll` is not needed; if it's installed, it's only a
+  last-resort source of the firmware (`CoralUsbTool firmware` can also extract it from there).
 - Models must be compiled with `edgetpu_compiler`. This project replaces the runtime, not the compiler.
 
 ## How it works
@@ -74,6 +76,10 @@ The `CoralMicroNet` library has no NuGet dependencies; it only P/Invokes Windows
 ## License
 
 [Apache License 2.0](LICENSE).
+
+Third-party file: `CoralMicroNet/Firmware/apex_latest_single_ep.bin` is the Coral USB Accelerator
+firmware from Google's [libedgetpu](https://github.com/google-coral/libedgetpu) (`driver/usb/`),
+redistributed unmodified under that project's Apache 2.0 license.
 
 ## Credits
 
