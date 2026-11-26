@@ -1,0 +1,31 @@
+# Build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+*.nupkg
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userprefs
+
+# Third-party native binaries: install them, don't commit them
+*.dll
+*.lib
+*.so
+*.dylib
+
+# Coral firmware, models and captures stay local (Google's files; large)
+*.bin
+*.tflite
+*.pcap
+*.pcapng
+
+# Local scratch
+*.bak
+CoralMicroNet/TextFile1.txt
